@@ -2,7 +2,12 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="naver-site-verification" content="2761dbd24031167573fa148c6af7a3dc7557980a" />
+<meta name="description" content="KIA 타이거즈 광주 홈경기 티켓팅 연습 사이트. 예매 오픈 카운트다운, 대기열, 보안문자, 포도알 좌석 선택, 취소표까지 실제처럼 연습해 보세요. PC·모바일 모두 이용 가능.">
+<meta property="og:title" content="광주 직관 예매 연습">
+<meta property="og:description" content="KIA 타이거즈 홈경기 티켓팅을 실제처럼 연습하는 사이트">
+
 <title>광주 직관 예매 연습</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -17,7 +22,6 @@ button:focus-visible,select:focus-visible,path:focus-visible{outline:3px solid #
 .wrap{max-width:1240px;margin:0 auto;padding-left:max(3vw,16px);padding-right:max(3vw,16px)}
 .gate{display:none;position:fixed;inset:0;background:var(--navy);color:#fff;align-items:center;justify-content:center;text-align:center;padding:32px;z-index:99}
 .gate b{display:block;font-size:24px;margin-bottom:8px}
-@media(max-width:1023px){#app,#bk,#q,#ow{display:none!important}.gate{display:flex}}
 /* header */
 .top{background:var(--card);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;gap:32px;height:64px}
@@ -132,7 +136,13 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px;padding-
 .mapv{height:100%;display:flex;flex-direction:column}
 .mapv .hint{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
 .mapv .hint b{font-size:16px}.mapv .hint span{color:var(--mut);font-size:13px}
-#map{flex:1;width:100%;min-height:420px}
+#map{flex:1;width:100%;min-height:420px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#map.drag{cursor:grabbing}
+.mapw{position:relative;flex:1;display:flex;min-height:0}
+.zoomc{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px;z-index:2}
+.zoomc button{width:44px;height:44px;background:var(--card);color:var(--ink);border:1px solid var(--line);font-size:22px;font-weight:700;box-shadow:0 2px 8px #0002;display:flex;align-items:center;justify-content:center}
+.zoomc button:disabled{color:var(--mut);opacity:.5;cursor:default}
+.zoomc span{font-size:11px;color:var(--ink);background:var(--card);border-radius:6px;padding:1px 0;text-align:center;font-variant-numeric:tabular-nums}
 .blk{cursor:pointer;transition:opacity .15s}
 .blk:hover{stroke:var(--ink);stroke-width:3}
 .tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--card);font-size:13px;padding:6px 10px;border-radius:6px;z-index:55;white-space:nowrap}
@@ -142,12 +152,20 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px;padding-
 .legend{margin-left:auto;display:flex;gap:14px;font-size:12px;color:var(--mut)}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
 .field{background:linear-gradient(#2f7d3b,#3f9b4c);color:#fff;text-align:center;font-size:12px;font-weight:700;border-radius:8px 8px 40% 40%/8px 8px 20px 20px;padding:6px;margin:0 auto 14px;max-width:560px}
-#grid{display:flex;flex-direction:column;align-items:center;gap:4px;padding-bottom:20px}
-.row{display:flex;align-items:center;gap:4px}
-.rl{width:24px;text-align:center;font-size:10px;color:var(--mut)}
-.s{width:15px;height:15px;border-radius:50%;background:var(--gc);cursor:pointer;display:block;flex:none}
+#grid{--sb:15px;--z:1;display:flex;flex-direction:column;align-items:center;gap:calc(4px*var(--z));padding-bottom:20px;touch-action:pan-x pan-y}
+.row{display:flex;align-items:center;gap:calc(4px*var(--z))}
+.rl{width:calc(24px*max(1,var(--z)));text-align:center;font-size:calc(10px*max(1,min(var(--z),1.6)));color:var(--mut)}
+.s{width:calc(var(--sb)*var(--z));height:calc(var(--sb)*var(--z));border-radius:50%;background:var(--gc);cursor:pointer;display:block;flex:none}
 .s:hover{transform:scale(1.25)}
-.s.gap{margin-left:12px}
+.s.gap{margin-left:calc(12px*var(--z))}
+.gwrap{overflow-x:auto;overscroll-behavior-x:contain}
+.szoom{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:6px;width:fit-content;background:var(--bg);padding:4px 0 8px;font-size:13px;color:var(--mut)}
+.szoom button{width:40px;height:40px;background:var(--card);color:var(--ink);border:1px solid var(--line);font-size:20px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.szoom button:disabled{color:var(--mut);opacity:.5;cursor:default}
+.szoom b{min-width:48px;text-align:center;color:var(--ink);font-variant-numeric:tabular-nums}
+.szoom small{margin-left:6px}
+.szoom span{white-space:nowrap}
+@media(max-width:600px){.szoom small{display:none}}
 .s.x{background:var(--sold);cursor:default;transform:none}
 .s.on{background:var(--ink);box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--ink)}
 .pricev h3{margin:0 0 4px}.pricev p{color:var(--mut);margin:0 0 16px;font-size:14px}
@@ -205,18 +223,72 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px;padding-
 .rdone{background:var(--card);border:1px solid var(--line);color:var(--ink);padding:4px 10px;font-size:12px}
 .pconly{background:var(--ink);color:var(--card);border-radius:4px;padding:2px 8px;margin-right:6px;font-size:12px}
 .calnote{margin:14px 0 0;font-weight:700;color:var(--red)}
+
+/* tablet & phone */
+#grid{min-width:max-content;margin:0 auto}
+@media(max-width:1023px){
+.top .wrap{flex-wrap:wrap;height:auto;gap:6px 20px;padding-block:12px}
+.top nav{order:3;width:100%;overflow-x:auto;gap:18px;white-space:nowrap;padding-bottom:2px;font-size:14px}
+.top small{font-size:12px}
+.hero .wrap{grid-template-columns:1fr;gap:24px;padding-block:28px}
+.hero svg{max-width:460px;margin:0 auto}
+.sched{grid-template-columns:1fr}
+.cal{max-width:none}
+.list .r{grid-template-columns:1fr auto;gap:4px 12px;padding:14px 16px}
+.list .r>:nth-child(3),.list .r>:nth-child(4){grid-column:1/-1}
+.list .r>:last-child{grid-column:1/-1}
+.rec{grid-template-columns:repeat(2,minmax(0,1fr))}
+.qbox,.mbox{width:calc(100% - 32px);max-width:480px;padding:24px 20px;max-height:calc(100dvh - 32px);overflow:auto}
+.qbox .num{font-size:40px}
+.bh{flex-wrap:wrap;height:auto;gap:8px 12px;padding:10px 16px}
+.bh .ti{width:100%;font-size:15px}
+.steps{margin-left:0;order:3;width:100%;overflow-x:auto}
+.steps span{white-space:nowrap;padding:4px 10px;font-size:12px}
+.timer{margin-left:auto;font-size:18px}
+.bb{display:flex;flex-direction:column}
+.main{flex:1;padding:14px;min-height:0}
+.aside{border-left:0;border-top:1px solid var(--line);flex:none;max-height:42dvh}
+.aside .sc{padding:12px 16px}
+.tot{padding:10px 16px 0}.tot b{font-size:20px}
+.act{padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px))}
+.act button{padding:12px 0}
+#map{min-height:280px}
+.mapv .hint{flex-direction:column;align-items:flex-start;gap:2px}
+.sh{flex-wrap:wrap;gap:8px 12px}
+.legend{margin-left:0;width:100%;flex-wrap:wrap}
+#grid{--sb:18px}
+.pt select,.fin,.note-e{font-size:16px}
+.pricev{overflow-x:auto}
+.sum{max-width:none}
+}
+@media(max-width:600px){
+body{font-size:14px}
+.hero h1{font-size:32px}
+.hero p{font-size:15px}
+.hero .btn{width:100%;margin-bottom:8px}
+.facts{gap:20px;flex-wrap:wrap}.facts b{font-size:22px}
+.sec{padding-block:28px}.sec h2{font-size:22px}
+.card{padding:14px}
+.cell{min-height:44px;padding:3px;font-size:11px}
+.cell .vs{font-size:11px}.cell .tm{font-size:10px}
+.mtabs{overflow-x:auto}.mtabs button{flex:none;padding:8px 14px}
+.openbar{flex-wrap:wrap;gap:8px}
+.det h3{font-size:20px}
+.stp input{width:100px;font-size:26px}
+.pt th,.pt td{padding:10px}
+.aside{max-height:34dvh}.grade{padding:5px 8px}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 
-<div class="gate"><div><b>모니터(PC) 화면에서만 이용할 수 있어요</b>가로 1024px 이상 화면에서 열어 주세요.</div></div>
 
 <div id="app">
 <header class="top"><div class="wrap">
   <div class="brand"><i></i>직관 예매 연습</div>
   <nav><a href="#schedule">경기 일정</a><a href="#schedule">좌석·가격</a><a href="#records">내 연습 기록</a><a href="#maker" id="makerLink">제작자의 말</a><a href="https://docs.google.com/forms/d/e/1FAIpQLSfuVE51u2uKj6FNvyb3tEOzEHCbcgZnFmXhA1yk0A8G7iFzqw/viewform" id="reportLink" target="_blank" rel="noopener">문제 제보하기</a></nav>
-  <small><b class="pconly">PC 전용</b> 모니터 화면에서만 이용할 수 있어요</small>
+  <small><b class="pconly">PC·모바일</b> 컴퓨터와 휴대폰 모두 이용할 수 있어요</small>
 </div></header>
 
 <section class="hero"><div class="wrap">
@@ -293,14 +365,16 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px;padding-
   <div class="bb">
     <div class="main">
       <div class="mapv" id="mapv">
-        <div class="hint"><b>구역을 선택하세요</b><span>3루 홈(KIA) · 1루 원정 · 외야석은 자유석 · 회색은 매진</span></div>
-        <svg id="map" viewBox="100 10 800 780" aria-label="구역 선택"></svg>
+        <div class="hint"><b>구역을 선택하세요</b><span>3루 홈(KIA) · 1루 원정 · 외야석은 자유석 · 회색은 매진 · 휠·두 손가락으로 확대, 끌어서 이동</span></div>
+        <div class="mapw"><svg id="map" viewBox="100 10 800 780" aria-label="구역 선택"></svg>
+        <div class="zoomc"><button id="zIn" aria-label="확대">+</button><span id="zLv">100%</span><button id="zOut" aria-label="축소">−</button><button id="zRe" aria-label="원래 크기" style="font-size:16px">↺</button></div></div>
       </div>
       <div id="seatv" hidden>
         <div class="sh"><button id="back">← 전체 구역</button><b id="sT"></b><small id="sS"></small>
           <div class="legend"><span><i id="lgA"></i>선택 가능</span><span><i style="background:var(--sold)"></i>선택 불가</span><span><i style="background:var(--ink)"></i>선택한 좌석</span></div></div>
+        <div class="szoom" id="szoom"><span>좌석 크기</span><button id="sOut" aria-label="좌석 작게">−</button><b id="sLv">100%</b><button id="sIn" aria-label="좌석 크게">+</button><button id="sRe" aria-label="원래 크기" style="font-size:15px">↺</button><small id="sHint"></small></div>
         <div class="field">▼ 그라운드 방향</div>
-        <div id="grid"></div>
+        <div class="gwrap" id="gwrap"><div id="grid"></div></div>
       </div>
       <div class="pricev" id="pricev" hidden></div>
     </div>
@@ -463,7 +537,7 @@ function openBooking(g,rt,N=500){
  const seats=B.map(b=>{const a=new Uint8Array(b.n),fr=GR[b.g].free;for(let r=0;r<b.rows;r++){const o=fr?(allG?1:allR?.75:Math.min(.97,base*.92)):allR?1:Math.min(.992,base*GR[b.g].f+(1-r/b.rows)*.05-.02);for(let c=0;c<b.cols;c++)a[r*b.cols+c]=Math.random()<o?1:0}return a});
  S={g,rt,N,fresh:[],seats,sel:[],blk:null,hl:null,step:1,t0:performance.now(),end:performance.now()+LIMIT*1000};
  $('#bT').innerHTML=`KIA 타이거즈 vs ${TEAMS[g.t][0]}<small>${dlabel(g)} ${g.time} · 광주-기아 챔피언스 필드</small>`;
- $('#map').innerHTML=stadium(true);
+ $('#map').innerHTML=stadium(true);resetZoom();setSZ(1);
  view('map');$('#bk').hidden=false;upd();
  clearInterval(S.iv);clearInterval(S.sv);S.iv=setInterval(tick,1000);S.sv=setInterval(sell,250);tick();
  S.msg=allG?'전석 매진이에요. 취소표가 나오면 바로 잡아보세요!':allR?'지정석은 매진이에요. 외야석과 취소표를 노려보세요.':'';
@@ -531,11 +605,53 @@ $('#sel').onclick=e=>{if(e.target.closest('[data-rmg]')){S.sel=S.sel.filter(x=>!
 const tip=$('#tip');
 $('#map').addEventListener('mousemove',e=>{const p=e.target.closest('.blk');if(!p){tip.hidden=true;return}const b=B[+p.dataset.b];tip.textContent=`${/^\d/.test(b.no)?b.no+'블록 · ':''}${b.side?b.side+' ':''}${GR[b.g].n} · ${b.left?'잔여 '+fmt(b.left)+(GR[b.g].free?'명':b.sz?`테이블 (${b.sz}인)`:'석'):'매진'}`;tip.hidden=false;tip.style.left=e.clientX+14+'px';tip.style.top=e.clientY+14+'px'});
 $('#map').addEventListener('mouseleave',()=>tip.hidden=true);
-const pick=e=>{const p=e.target.closest('.blk');if(!p)return;const bi=+p.dataset.b;if(!B[bi].left){toast('매진된 구역이에요. 다른 구역을 선택해 주세요.');return}tip.hidden=true;showBlock(bi)};
+const pick=e=>{if(dragged){dragged=false;return}const p=e.target.closest('.blk');if(!p)return;const bi=+p.dataset.b;if(!B[bi].left){toast('매진된 구역이에요. 다른 구역을 선택해 주세요.');return}tip.hidden=true;showBlock(bi)};
+
+/* map zoom & pan */
+const VB0={x:100,y:10,w:800,h:780},ZMIN=800/5;let vb={...VB0},dragged=false;
+const mapEl=$('#map');
+function setVB(){vb.w=Math.min(VB0.w,Math.max(ZMIN,vb.w));vb.h=vb.w*VB0.h/VB0.w;
+ vb.x=Math.min(VB0.x+VB0.w-vb.w,Math.max(VB0.x,vb.x));vb.y=Math.min(VB0.y+VB0.h-vb.h,Math.max(VB0.y,vb.y));
+ mapEl.setAttribute('viewBox',`${vb.x.toFixed(1)} ${vb.y.toFixed(1)} ${vb.w.toFixed(1)} ${vb.h.toFixed(1)}`);
+ const z=VB0.w/vb.w;$('#zLv').textContent=Math.round(z*100)+'%';$('#zIn').disabled=z>=4.99;$('#zOut').disabled=$('#zRe').disabled=z<=1.001}
+function resetZoom(){vb={...VB0};setVB()}
+function toSvg(cx,cy){const m=mapEl.getScreenCTM();if(!m)return{x:vb.x+vb.w/2,y:vb.y+vb.h/2};const p=mapEl.createSVGPoint();p.x=cx;p.y=cy;return p.matrixTransform(m.inverse())}
+function zoomAt(f,c){const nw=Math.min(VB0.w,Math.max(ZMIN,vb.w*f)),k=nw/vb.w;vb.x=c.x-(c.x-vb.x)*k;vb.y=c.y-(c.y-vb.y)*k;vb.w=nw;setVB()}
+const mid=()=>({x:vb.x+vb.w/2,y:vb.y+vb.h/2});
+$('#zIn').onclick=()=>zoomAt(1/1.5,mid());$('#zOut').onclick=()=>zoomAt(1.5,mid());$('#zRe').onclick=resetZoom;
+mapEl.addEventListener('wheel',e=>{e.preventDefault();zoomAt(e.deltaY<0?.85:1/.85,toSvg(e.clientX,e.clientY))},{passive:false});
+const ptrs=new Map();let pinch0=null,moved=0;
+mapEl.addEventListener('pointerdown',e=>{ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=0;dragged=false;pinch0=null;if(ptrs.size==1)mapEl.classList.add('drag')});
+mapEl.addEventListener('pointermove',e=>{const o=ptrs.get(e.pointerId);if(!o)return;
+ if(ptrs.size>=2){o.x=e.clientX;o.y=e.clientY;const [a,b]=[...ptrs.values()],d=Math.hypot(a.x-b.x,a.y-b.y),c=toSvg((a.x+b.x)/2,(a.y+b.y)/2);
+  if(pinch0&&d>0)zoomAt(pinch0/d,c);pinch0=d;dragged=true;tip.hidden=true;return}
+ const dx=e.clientX-o.x,dy=e.clientY-o.y;o.x=e.clientX;o.y=e.clientY;moved+=Math.abs(dx)+Math.abs(dy);
+ if(moved>6&&VB0.w/vb.w>1.001){dragged=true;tip.hidden=true;const m=mapEl.getScreenCTM(),sc=m?1/m.a:1;vb.x-=dx*sc;vb.y-=dy*sc;setVB()}});
+const ptrEnd=e=>{ptrs.delete(e.pointerId);pinch0=null;if(!ptrs.size)mapEl.classList.remove('drag')};
+addEventListener('pointerup',ptrEnd);addEventListener('pointercancel',ptrEnd);
+setVB();
 $('#map').addEventListener('click',pick);
+/* seat grid zoom */
+let SZ=1;const SZMIN=.6,SZMAX=3,gridEl=$('#grid'),mainEl=$('.main');
+function setSZ(z,cx,cy){z=Math.min(SZMAX,Math.max(SZMIN,z));const r=z/SZ;
+ const gw=$('#gwrap'),wr=gw.getBoundingClientRect(),mr=mainEl.getBoundingClientRect();if(cx==null){cx=wr.left+wr.width/2;cy=mr.top+mr.height/2}
+ const gb=gridEl.getBoundingClientRect(),px=cx-gb.left,py=cy-gb.top;
+ SZ=z;gridEl.style.setProperty('--z',z.toFixed(3));
+ if(r!==1&&!$('#seatv').hidden){const ga=gridEl.getBoundingClientRect();gw.scrollLeft+=ga.left+px*r-cx;mainEl.scrollTop+=ga.top+py*r-cy}
+ $('#sLv').textContent=Math.round(z*100)+'%';$('#sIn').disabled=z>=SZMAX-.001;$('#sOut').disabled=z<=SZMIN+.001;$('#sRe').disabled=Math.abs(z-1)<.001}
+$('#sIn').onclick=()=>setSZ(SZ*1.25);$('#sOut').onclick=()=>setSZ(SZ/1.25);$('#sRe').onclick=()=>setSZ(1);
+gridEl.addEventListener('wheel',e=>{if(!(e.ctrlKey||e.metaKey))return;e.preventDefault();setSZ(SZ*(e.deltaY<0?1.1:1/1.1),e.clientX,e.clientY)},{passive:false});
+let pz=null;
+gridEl.addEventListener('touchstart',e=>{if(e.touches.length==2){const [a,b]=e.touches;pz={d:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY),z:SZ}}},{passive:true});
+gridEl.addEventListener('touchmove',e=>{if(e.touches.length!=2||!pz)return;e.preventDefault();const [a,b]=e.touches,d=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);
+ if(pz.d>0)setSZ(pz.z*d/pz.d,(a.clientX+b.clientX)/2,(a.clientY+b.clientY)/2)},{passive:false});
+gridEl.addEventListener('touchend',e=>{if(e.touches.length<2)pz=null});
+$('#sHint').textContent=matchMedia('(pointer:coarse)').matches?'두 손가락으로도 조절돼요':'Ctrl + 휠로도 조절돼요';
+setSZ(1);
+
 $('#map').addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();pick(e)}});
 function showBlock(bi){
- S.blk=bi;const b=B[bi],a=S.seats[bi];view('seat');$('.main').scrollTop=0;if(GR[b.g].free){grass(bi);return}document.querySelector('.legend').hidden=false;document.querySelector('.field').hidden=false;
+ S.blk=bi;const b=B[bi],a=S.seats[bi];view('seat');$('.main').scrollTop=0;if(GR[b.g].free){grass(bi);return}document.querySelector('.legend').hidden=false;document.querySelector('.field').hidden=false;$('#szoom').hidden=false;
  $('#sT').textContent=`${b.side?b.side+' ':''}${GR[b.g].n} · ${b.no}${/^\d/.test(b.no)?'블록':''}`;$('#sS').textContent=`${b.sz?`${b.sz}인 테이블 ${b.n}개`:`${b.rows}열 × ${b.cols}석`} · ${b.sz?'테이블당 ':''}${fmt(bprice(b,S.g))}원 · ${GR[b.g].d}`;
  $('#lgA').style.background=GR[b.g].c;
  let h='';for(let r=0;r<b.rows;r++){h+=`<div class="row"><span class="rl">${r+1}</span>`;
@@ -547,7 +663,7 @@ const GRB=B.map((b,i)=>i).filter(i=>GR[B[i].g].free);
 const gLeft=()=>{let n=0;GRB.forEach(bi=>{const a=S.seats[bi];for(let i=0;i<a.length;i++)if(!a[i])n++});return n-S.sel.filter(isG).length};
 function grass(){S.blk=GRB[0];const left=gLeft(),mine=S.sel.filter(isG).length;
  $('#sT').textContent='외야석 (자유석)';$('#sS').textContent=`좌석 번호 없이 외야 어디든 · 1인 ${fmt(price('of',S.g))}원 · 피크닉 가능 · 인원 제한 없음`;
- document.querySelector('.legend').hidden=true;document.querySelector('.field').hidden=true;nodes=[];
+ document.querySelector('.legend').hidden=true;document.querySelector('.field').hidden=true;$('#szoom').hidden=true;nodes=[];
  $('#grid').innerHTML=`<div class="lawn"><svg viewBox="0 0 400 120" aria-hidden="true"><rect width="400" height="120" rx="14" fill="#4f9d3a"/><g fill="#5cae46"><rect x="40" width="40" height="120"/><rect x="120" width="40" height="120"/><rect x="200" width="40" height="120"/><rect x="280" width="40" height="120"/></g><rect x="56" y="44" width="54" height="34" rx="3" fill="#e11d2a" transform="rotate(-8 83 61)"/><rect x="190" y="66" width="50" height="30" rx="3" fill="#2563eb" transform="rotate(6 215 81)"/><rect x="296" y="30" width="54" height="34" rx="3" fill="#f5c518" transform="rotate(-4 323 47)"/></svg>
  <p>좌석 없이 잔디에 돗자리를 펴고 자유롭게 앉는 구역이에요. 인원만 고르면 돼요.</p>
  <div class="cnt"><span>남은 인원 <b id="gLeft">${fmt(left)}명</b></span><span>담은 인원 <b>${mine}명</b></span></div>
@@ -603,18 +719,40 @@ const MAKER_NOTE=`안녕하세요 기아타이거즈를 좋아하는 중학생�
 재밌게 해주시면 좋겠습니다
 문제가 있으면 문제 제보하기 탭에서 해주세요
 2027년에는 좋은 일만 가득 하시길 바랍니다`;
-$('#makerLink').onclick=e=>{e.preventDefault();modal('<h4>제작자의 말</h4><div id="noteView" class="note-v"></div><button class="btn note-c" data-close>닫기</button>');$('#noteView').textContent=MAKER_NOTE};
-// 문제 제보를 받을 이메일 주소를 아래 따옴표 안에 적으세요
-const REPORT_EMAIL='';
+let myId=null,noteDb=null,noteEdit=false;
+(async()=>{try{const db=await window.claude?.use?.('db');if(!db)return;noteDb=db;
+ const u=await window.claude.use('user');noteEdit=!!(u&&await u.canEdit());try{myId=u?await u.id():null}catch(e){}
+ if(myId)$('#reportLink').hidden=false}catch(e){}})();
+function showNote(){modal('<h4>제작자의 말</h4><div id="noteView" class="note-v"></div><button class="btn note-c" data-close>닫기</button>');$('#noteView').textContent=MAKER_NOTE}
+$('#makerLink').onclick=e=>{e.preventDefault();showNote()};
+const RTYPES=['예매·대기열 오류','좌석·포도알 문제','경기 일정 오류','화면이 이상해요','기타'];
+let repUnsub=null;
 function showReport(){
- modal(`<h4>문제 제보하기</h4><p class="mt">이상한 점을 발견하면 아래 이메일로 알려 주세요. 어떤 경기에서, 무엇을 눌렀을 때 생겼는지 적어 주시면 고치는 데 큰 도움이 돼요.</p>
- <div class="tk" style="text-align:center;font-size:18px;font-weight:700" id="repMail"></div>
+ const ok=!!(noteDb&&myId);
+ modal(`<h4>문제 제보하기</h4><p class="mt">이상한 점을 알려주시면 제작자가 확인해서 고칠게요.</p>
+ ${ok?`<label for="repType" class="flab">어떤 문제인가요?</label><select id="repType" class="fin">${RTYPES.map(t=>`<option>${t}</option>`).join('')}</select>
+ <label for="repText" class="flab">자세한 내용</label><textarea id="repText" rows="5" class="note-e" placeholder="예) 4월 7일 경기에서 보안문자를 맞게 넣었는데 안 넘어가요"></textarea>
+ <div class="note-a"><span id="repSt" class="mt"></span><button class="btn" id="repSend">제보 보내기</button></div>`:'<p class="mt">지금 화면에서는 제보를 보낼 수 없어요. 사이트에 로그인한 상태로 열어 주세요.</p>'}
+ ${noteEdit?'<h5 class="rh">받은 제보 <small>제작자에게만 보여요</small></h5><ul class="rlist" id="repList"><li class="mt">불러오는 중…</li></ul>':''}
  <button class="btn note-c" data-close>닫기</button>`);
- $('#repMail').textContent=REPORT_EMAIL||'제보 이메일 준비 중이에요'}
+ if(ok){$('#repSend').onclick=async()=>{const t=$('#repText').value.trim();if(!t){$('#repSt').textContent='내용을 적어 주세요.';return}
+  const b=$('#repSend');b.disabled=true;$('#repSt').textContent='보내는 중…';
+  try{const ref=noteDb.doc('reports/'+myId),sn=await ref.get(),old=sn.exists?(sn.data().items||[]):[];
+   await ref.set({items:[...old.slice(-49),{type:$('#repType').value,text:t.slice(0,2000),at:Date.now()}]});$('#repText').value='';$('#repSt').textContent='제보가 전달됐어요. 고마워요!'}
+  catch(e){$('#repSt').textContent='보내지 못했어요. 잠시 뒤 다시 눌러 주세요.'}b.disabled=false}}
+ if(noteEdit){if(repUnsub)repUnsub();
+  repUnsub=noteDb.collection('reports').onSnapshot(q=>{const ul=$('#repList');if(!ul)return;ul.textContent='';
+   const all=[];q.docs.forEach(d=>(d.data().items||[]).forEach((r,k)=>all.push({d,r,k})));all.sort((a,b)=>(b.r.at||0)-(a.r.at||0));
+   if(!all.length){const li=document.createElement('li');li.className='mt';li.textContent='아직 받은 제보가 없어요.';ul.append(li);return}
+   all.forEach(({d,r,k})=>{const li=document.createElement('li'),h=document.createElement('div'),p=document.createElement('p'),x=document.createElement('button');
+    h.className='rmeta';h.textContent=`${r.type||'기타'} · ${new Date(r.at||0).toLocaleString('ko-KR')}`;p.textContent=r.text||'';
+    x.textContent='처리 완료';x.className='rdone';x.onclick=async()=>{x.disabled=true;try{const it=(d.data().items||[]).filter((_,j)=>j!=k);if(it.length)await d.ref.set({items:it});else await d.ref.delete()}catch(e){x.disabled=false}};
+    h.append(x);li.append(h,p);ul.append(li)})},()=>{const ul=$('#repList');if(ul)ul.innerHTML='<li class="mt">제보를 불러오지 못했어요.</li>'})}}
 
 $('#mdl').addEventListener('click',e=>{if(e.target.closest('[data-close]'))$('#mdl').hidden=true});
 }
 </script>
+
 
 <script data-goatcounter="https://kiaticket.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>
