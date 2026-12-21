@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="naver-site-verification" content="2761dbd24031167573fa148c6af7a3dc7557980a" />
+<meta name="naver-site-verification" content="e308557eb463a6b99c6caee7c1117e212f1d90c9" />
 <meta name="description" content="KIA 타이거즈 광주 홈경기 티켓팅 연습 사이트. 예매 오픈 카운트다운, 대기열, 보안문자, 포도알 좌석 선택, 취소표까지 실제처럼 연습해 보세요. PC·모바일 모두 이용 가능.">
 <meta property="og:title" content="광주 직관 예매 연습">
 <meta property="og:description" content="KIA 타이거즈 홈경기 티켓팅을 실제처럼 연습하는 사이트">
@@ -517,7 +517,7 @@ let qT;
 function queue(g,rt){
  const q=$('#q');q.hidden=false;
  $('#qG').textContent=`${dlabel(g)} ${g.time} · KIA 타이거즈 vs ${TEAMS[g.t][0]}`;
- const PT=[[.3,500],[.5,600],[1,10000],[1.5,20000],[2,35000],[2.5,40000]];let N0=rt<=.3?500:40000;
+ const PT=[[.3,500],[.5,600],[1,10000],[1.5,20000],[2,35000],[2.5,40000]];let N0=rt<=.3?500:Math.min(51846054,40000+Math.floor((rt-2.5)/.5)*600);
  for(let k=1;k<PT.length;k++)if(rt<=PT[k][0]){const [x0,y0]=PT[k-1],[x1,y1]=PT[k];N0=Math.round(y0+(rt-x0)/(x1-x0)*(y1-y0));break}
  $('#qRt').textContent=`반응 ${rt.toFixed(2)}초 · 대기 ${fmt(N0)}명으로 시작`;
  if(N0<=500){q.hidden=true;toast(`반응 ${rt.toFixed(2)}초! 대기 없이 바로 입장해요.`);openBooking(g,rt,N0);return}
