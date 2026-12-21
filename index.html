@@ -82,6 +82,7 @@ button:focus-visible,select:focus-visible,path:focus-visible{outline:3px solid #
 .rec .card{padding:18px}.rec b{font-size:28px;font-weight:900;display:block}.rec span{color:var(--mut);font-size:13px}
 .empty{color:var(--mut)}
 footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px;padding-block:24px}
+#visits{color:var(--ink)}
 /* queue */
 .ov{position:fixed;inset:0;background:#000a;display:flex;align-items:center;justify-content:center;z-index:60}
 .qbox{background:var(--card);border-radius:14px;width:480px;padding:34px;text-align:center;box-shadow:0 20px 60px #0006}
@@ -251,7 +252,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px;padding-
   <p class="note">대기열이 끝난 뒤 예매 완료까지 걸린 시간 · 이 브라우저에만 저장돼요</p>
   <div id="rec"></div>
 </div></section>
-<footer><div class="wrap">직관 예매 연습 · 개인이 만든 티켓팅 연습 사이트로, KIA 타이거즈 구단이나 실제 예매처와는 관계없어요. 좌석 배치·대기 인원은 연습용 예시이고 실제 예매·결제는 이뤄지지 않아요.</div></footer>
+<footer><div class="wrap"><b id="visits" hidden></b>직관 예매 연습 · 개인이 만든 티켓팅 연습 사이트로, KIA 타이거즈 구단이나 실제 예매처와는 관계없어요. 좌석 배치·대기 인원은 연습용 예시이고 실제 예매·결제는 이뤄지지 않아요.</div></footer>
 </div>
 
 <div class="ov" id="ow" hidden><div class="qbox">
@@ -615,5 +616,9 @@ $('#mdl').addEventListener('click',e=>{if(e.target.closest('[data-close]'))$('#m
 }
 </script>
 
+<script data-goatcounter="https://kiaticket.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+fetch('https://kiaticket.goatcounter.com/counter/TOTAL.json').then(r=>r.ok?r.json():null).then(d=>{if(!d||d.count==null)return;const v=document.getElementById('visits');v.textContent='누적 방문자 '+d.count+'명 · ';v.hidden=false}).catch(()=>{});
+</script>
 </body>
 </html>
