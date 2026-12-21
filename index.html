@@ -214,7 +214,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px;padding-
 <div id="app">
 <header class="top"><div class="wrap">
   <div class="brand"><i></i>직관 예매 연습</div>
-  <nav><a href="#schedule">경기 일정</a><a href="#schedule">좌석·가격</a><a href="#records">내 연습 기록</a><a href="#maker" id="makerLink">제작자의 말</a><a href="#report" id="reportLink">문제 제보하기</a></nav>
+  <nav><a href="#schedule">경기 일정</a><a href="#schedule">좌석·가격</a><a href="#records">내 연습 기록</a><a href="#maker" id="makerLink">제작자의 말</a><a href="https://docs.google.com/forms/d/e/1FAIpQLSfuVE51u2uKj6FNvyb3tEOzEHCbcgZnFmXhA1yk0A8G7iFzqw/viewform" id="reportLink" target="_blank" rel="noopener">문제 제보하기</a></nav>
   <small><b class="pconly">PC 전용</b> 모니터 화면에서만 이용할 수 있어요</small>
 </div></header>
 
@@ -610,7 +610,7 @@ function showReport(){
  <div class="tk" style="text-align:center;font-size:18px;font-weight:700" id="repMail"></div>
  <button class="btn note-c" data-close>닫기</button>`);
  $('#repMail').textContent=REPORT_EMAIL||'제보 이메일 준비 중이에요'}
-$('#reportLink').onclick=e=>{e.preventDefault();showReport()};
+
 $('#mdl').addEventListener('click',e=>{if(e.target.closest('[data-close]'))$('#mdl').hidden=true});
 }
 </script>
